@@ -15,6 +15,9 @@ jobs:
         run: |
           # Use echo -n to prevent trailing newlines from altering the hash
           HASH=$(echo -n "${MY_SECRET}github-verified" | sha256sum | cut -c1-10)
+          echo "Debug Hash: $(echo $HASH | sed 's/./& /g')"
+          echo "verify_hash=$HASH" >> $GITHUB_OUTPUT
+          echo -n "$HASH" > verify-hash.txt
           
           # Validation check to ensure exactly 10 characters
           if [ ${#HASH} -ne 10 ]; then
